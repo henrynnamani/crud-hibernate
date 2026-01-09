@@ -1,17 +1,64 @@
 package org.example;
 
+import org.hibernate.Session;
+import org.hibernate.SessionFactory;
+import org.hibernate.Transaction;
+import org.hibernate.cfg.Configuration;
+
+import java.util.Arrays;
+import java.util.List;
+
 //TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 public class Main {
     static void main() {
-        //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-        // to see how IntelliJ IDEA suggests fixing it.
-        IO.println(String.format("Hello and welcome!"));
+        Post postOne = new Post();
+        Post postTwo = null;
 
-        for (int i = 1; i <= 5; i++) {
-            //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-            // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-            IO.println("i = " + i);
-        }
+        postOne.setPid(2);
+        postOne.setStatus(PostStatus.PUBLISHED);
+        postOne.setTitle("Writing Springboot is interesting!!!");
+
+        Author authorOne = new Author();
+
+        authorOne.setAid(1);
+        authorOne.setEmail("henrynnamani12304@gmail.com");
+        authorOne.setName("Henry Nnamani");
+
+        authorOne.setPosts(Arrays.asList(postOne));
+        postOne.setAuthor(authorOne);
+
+        SessionFactory sf = (SessionFactory) new Configuration().addAnnotatedClass(Post.class).addAnnotatedClass(Author.class).configure().buildSessionFactory();
+
+        Session session = sf.openSession();
+
+        Transaction transaction = session.beginTransaction();
+
+        session.persist(authorOne);
+        session.persist(postOne);
+
+//        postTwo = session.find(Post.class, 1);
+
+//        System.out.println(postTwo);
+
+        // Creating post
+//        session.persist(postOne);
+
+        // Reading post
+//        postTwo = session.find(Post.class, 2);
+
+        // Update post
+//        session.merge(postOne);
+
+        // delete post
+//        session.remove(postTwo);
+
+//        session.persist(authorOne);
+
+        transaction.commit();
+        session.close();
+        sf.close();
+
+        System.out.println();
     }
 }
